@@ -303,16 +303,7 @@ dialog.lead{padding:34px 22px 24px}.lead h2{font-size:27px}.agd[open]{display:bl
 @media(max-width:720px){.crew .bots li>.yb{display:block;grid-column:auto}.crew .bots li:not(.go){grid-template-columns:44% minmax(0,1fr)}.crew .bots li:not(.go)>img{transform:scale(1.12)}}
 .agd>img{object-fit:contain;object-position:50% 50%;background:#e4edfb}.fph img{object-position:48% 50%}
 @media(max-width:720px){.agd>img{object-fit:cover;object-position:36% 50%}}
-/* боли закупки */
-.pains{background:linear-gradient(#fff,#eef4fd)}.pains .head p{margin-top:14px;font-size:20px;color:#4a5c76;max-width:36em}
-.pains ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;list-style:none}
-.pains li{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;box-shadow:0 1px 2px #0b2a6a14,0 24px 44px -34px #0b2a6a80}
-.pains .ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:#f3f6fb;border-radius:12px;padding:15px 16px;color:#5a6b84;font-size:18px;margin-bottom:20px}
-.pains .ev i{font-style:normal}.pains .ev b{color:#c0271b;font-size:23px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
-.pains h3{font-size:23px;line-height:1.2}.pains li>p{font-size:17px;line-height:1.45;color:#41536e;margin:10px 0 20px}
-.pains button{margin-top:auto;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#e4edfb;border:0;border-radius:12px;padding:8px 16px 8px 8px;color:var(--blue);font:inherit;font-size:14px;line-height:1.25;cursor:pointer;min-height:64px}
-.pains button img{width:78px;height:52px;object-fit:cover;border-radius:8px;flex:none}.pains button span{color:#4a5c76;flex:1}.pains button b{display:block;color:var(--ink);font-size:17px;font-weight:600}
-.pains button:hover{background:#d6e4fb}
+
 .crew .bots li:not(.go) div>p.when{font-size:16px;color:#4a5c76;padding:0;margin:8px 0 0}.crew .bots li:not(.go) div>p.when+p{margin-top:6px}
 /* вручную и с агентами */
 .vrs{background:#eef4fd}.vrs .head p{margin-top:14px;font-size:20px;color:#4a5c76}.vrs ol{list-style:none;margin:0;padding:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -46px #0b2a6a}
@@ -320,7 +311,6 @@ dialog.lead{padding:34px 22px 24px}.lead h2{font-size:27px}.agd[open]{display:bl
 .vrs h3{font-size:19px}.vrs .vno{color:#5a6b84;font-size:17px;line-height:1.42}.vrs .vyes{background:#eaf7f0;color:#0d4b34;font-size:17px;line-height:1.42;display:flex;gap:10px;font-weight:550}.vrs .vyes svg{flex:none;margin-top:3px}
 .vrs .vh span{font-weight:600;color:#41536e;padding-block:14px}.vrs .vh span:last-child{background:#0b7a52;color:#fff}
 .agd .hand{background:#f3f6fb;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:16px;line-height:1.4;color:#41536e}.agd .hand b{display:block;color:#a3261b;font-size:14px}
-@media(max-width:1000px){.pains ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.pains ul{grid-template-columns:minmax(0,1fr);gap:12px}.pains li{padding:18px}.pains .ev{margin-bottom:16px}.pains li>p{margin-bottom:16px}.pains .head p,.vrs .head p{font-size:18px}
+@media(max-width:720px){.vrs .head p{font-size:18px}
 .vrs .vh{display:none}.vrs li{grid-template-columns:minmax(0,1fr);padding:18px;gap:10px}.vrs li>*{padding:0}.vrs .vyes{padding:11px 13px;border-radius:10px}.agd .hand{margin-top:12px}}
-.pains h3{text-wrap:balance}.agd .when{margin:8px 0 0;color:#4a5c76}.agd .gain{margin-top:6px}
+.agd .when{margin:8px 0 0;color:#4a5c76}.agd .gain{margin-top:6px}
