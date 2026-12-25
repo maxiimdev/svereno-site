@@ -314,3 +314,5 @@ dialog.lead{padding:34px 22px 24px}.lead h2{font-size:27px}.agd[open]{display:bl
 @media(max-width:720px){.vrs .head p{font-size:18px}
 .vrs .vh{display:none}.vrs li{grid-template-columns:minmax(0,1fr);padding:18px;gap:10px}.vrs li>*{padding:0}.vrs .vyes{padding:11px 13px;border-radius:10px}.agd .hand{margin-top:12px}}
 .agd .when{margin:8px 0 0;color:#4a5c76}.agd .gain{margin-top:6px}
+/* слово «Агент» в названии */
+h2 .aib.aib,h3 .aib.aib,.crew .bots li .aib{color:var(--blue)}.crew .bots li .aib{display:block}.crew .bots li:not(.go) h3{line-height:1.18}
