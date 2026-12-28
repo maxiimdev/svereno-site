@@ -1,6 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],rub=n=>n.toLocaleString('ru-RU')+'\u00a0₽',calm=matchMedia('(prefers-reduced-motion:reduce)').matches
 /* меню */
-{const b=$('.burger'),n=$('#nav'),set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};b.onclick=()=>set(!n.classList.contains('open'));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});n.onclick=()=>set(false)}
+{const b=$('.burger'),n=$('#nav'),set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};b.onclick=()=>set(!n.classList.contains('open'));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});n.onclick=e=>{if(e.target.closest('a')&&!e.defaultPrevented)set(false)}}
 /* верстак: лампа и выносная линия идут к выбранному прибору */
 if($('.stage')){const st=$('.stage'),tb=$('.table'),nt=$('.notes'),sc=$('.scroll'),b=$$('[role=tab]',st),ln=$('.lead-line path'),dot=$('.lead-line circle');let cur=0
 const lay=()=>{const e=b[cur],W=tb.offsetWidth,x=+e.dataset.x*W,y=+e.dataset.y*W*1024/1536;if(innerWidth<=1000)return
@@ -94,6 +94,21 @@ if($('.tema')){const b=$$('.tema button'),set=k=>{press(b,k);$('#tm').value=b[k]
 if($('#chseg')){const b=$$('#chseg button'),c=$$('.ps15'),go=k=>{press(b,k);c.forEach((e,i)=>e.hidden=i!==k)};pick(b,go,0);const h=()=>{if(location.hash==='#srochno'){go(1);$('#chertezh').scrollIntoView()}};addEventListener('hashchange',h);h()}
 if($('#ff15')){const i=$('#ff15'),t=$('#fn15'),z=t.textContent;i.onchange=()=>{const n=i.files.length;t.textContent=!n?z:n===1?i.files[0].name:n+'\u00a0'+plural(n,'файл','файла','файлов')}}
 if($('#fs15'))$('#fs15').onchange=e=>{e.target.removeAttribute('aria-invalid');$('#fe').textContent=''}
+/* шапка: разделы открываются наведением, стрелкой с клавиатуры и пальцем */
+{const N=$$('.nv.has'),nav=$('#nav'),wide=matchMedia('(min-width:1081px)');let t,cur=null,want=null
+const set=v=>{clearTimeout(t);want=null;cur=v;N.forEach(e=>{e.classList.toggle('open',e===v);$('.nb',e).setAttribute('aria-expanded',e===v)})}
+N.forEach(e=>{const a=$('.nt',e),b=$('.nb',e)
+// открываем по движению мыши; пока курсор идёт вниз к открытым разделам, соседний пункт не перехватывает
+e.onpointermove=v=>{if(v.pointerType!=='mouse'||!wide.matches)return;if(cur===e){clearTimeout(t);want=null;return}if(want===e&&!(cur&&v.movementY>0))return;clearTimeout(t);want=e;t=setTimeout(()=>set(e),cur?190:110)}
+e.onpointerleave=v=>{if(v.pointerType!=='mouse'||!wide.matches)return;clearTimeout(t);want=null;t=setTimeout(()=>set(null),260)}
+b.onclick=()=>set(cur===e?null:e)
+a.addEventListener('click',v=>{if(!wide.matches||v.pointerType==='touch'){v.preventDefault();set(cur===e?null:e)}})
+e.addEventListener('focusout',v=>{if(wide.matches&&cur===e&&v.relatedTarget&&!e.contains(v.relatedTarget))set(null)})
+$$('.mg a',e).forEach(l=>l.addEventListener('click',()=>{set(null);if(l.hash&&l.hash===location.hash&&l.pathname===location.pathname)dispatchEvent(new Event('hashchange'))}))})
+addEventListener('keydown',v=>{if(v.key==='Escape'&&cur){const e=cur;set(null);if(e.contains(document.activeElement))$('.nb',e).focus()}})
+document.addEventListener('pointerdown',v=>{if(cur&&wide.matches&&!v.target.closest('.nv'))set(null)});wide.onchange=()=>set(null)}
+/* ссылка на карточку агента из меню */
+if($('#agd')){const h=()=>{const m=location.hash.match(/^#agent-(\d+)$/),c=m&&$(`[data-ag="${m[1]}"]`);if(c){c.scrollIntoView({block:'center',behavior:'instant'});if(!$('#agd').open)c.click()}};addEventListener('hashchange',h);h()}
 
 /* демо: учебная закупка и учебное КП */
 if($('#demo')){const box=$('#demo'),sell=box.dataset.kind==='sell';let i=0,s={};if(!sell&&location.hash==='#schet'){i=3;s={seal:'7',pick:'Б'}}if(sell)s={part:'2rs'}

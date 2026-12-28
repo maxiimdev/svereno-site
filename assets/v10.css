@@ -608,3 +608,22 @@ form{padding:26px 20px}.ask li{padding-left:44px}footer .wrap{grid-template-colu
 .p-o-nas .sec:nth-of-type(5){--b1:url(ch_val_l.svg);--p1:-220px calc(100% + 40px);--s1:760px}}
 @media(max-width:1000px){.hero{--p1:calc(100% + 60px) calc(100% - 60px);--s1:420px;--p2:calc(100% + 420px) -70px;--s2:620px}.ask,.p-prodazhi .ask{--p1:calc(100% + 230px) -130px;--s1:380px}
 .p-tarify .sec:not([id]),.p-o-nas .sec{--b1:url(ch_raz_l.svg);--p1:calc(100% + 130px) -40px;--s1:220px}}
+/* первый экран: вал в пустом углу слева, звёздочка справа за подшипником; подпись чистая */
+@media(min-width:1001px){.hero{--b1:url(ch_val_l.svg);--p1:max(-90px,calc(50% - 520px)) calc(100% + 34px);--s1:720px;--b2:url(ch_zub_l.svg);--p2:calc(50% + 620px) -70px;--s2:600px}}
+/* шапка с разделами */
+header nav{align-items:center;align-self:stretch;gap:26px}.nv{display:flex;align-items:center}.nt.pod{color:var(--ink)}
+.nb{display:grid;place-items:center;width:24px;height:44px;margin-right:-8px;background:none;cursor:pointer;color:var(--text)}.nb:before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.nv.open .nb:before{transform:translateY(2px) rotate(225deg)}
+.mg{list-style:none;margin:0;padding:0}header .mg a{display:block;color:var(--ink);box-shadow:none;white-space:nowrap}
+@media(min-width:1081px){.nv{align-self:stretch;position:relative}.nv.open .nt{color:var(--cobalt)}
+.mg{position:absolute;left:-18px;top:calc(100% - 8px);min-width:230px;padding:8px;background:var(--surface);border-radius:var(--r2);box-shadow:0 0 0 1px var(--line),0 24px 44px -22px #0b1f4d66;visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}.nv.open .mg{visibility:visible;opacity:1;transition:opacity .15s}
+header .mg a{padding:10px 12px;border-radius:var(--r1);transition:background .15s}header .mg a:hover{background:var(--ground);color:var(--cobalt)}header .mg a[aria-current]{color:var(--cobalt)}.mall{display:none}}
+@media(min-width:1081px) and (max-width:1240px){header .wrap{gap:26px}header nav{gap:18px}}
+/* телефон: гармошка */
+@media(max-width:1080px){header nav{align-items:stretch;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;gap:0}.nv{display:grid;grid-template-columns:1fr 52px;border-bottom:1px solid var(--line)}header nav .nt{border:0}.nb{width:52px;height:auto;margin:0}.nb:before{width:10px;height:10px}
+.mg{display:none;grid-column:1/-1;padding:0 0 12px 16px}.nv.open .mg{display:block}.nv.open .nt{color:var(--cobalt)}header .mg a{border:0;font-size:var(--body);padding:11px 0}}
+@media(min-width:1001px){.hero{--p1:max(-40px,calc(50% - 480px)) calc(100% + 6px);--s1:620px;--p2:calc(50% + 640px) -140px}}
+@media(min-width:1081px) and (max-width:1160px){header .wrap{gap:18px}header nav{gap:14px}header .btn{padding:0 15px}}
+@media(min-width:1001px) and (max-width:1300px){.hero{--p1:-60px calc(100% + 40px);--s1:440px}}
+/* разделы, которые меняют высоту: чертежи отсчитываем от верха, иначе они прыгают при раскрытии */
+.two:has(.faq){align-items:start}
+@media(min-width:1001px){.why13{--p2:-250px 432px}#money{--p1:calc(50% + 250px) 8px}#doverie{--p1:-250px 355px}.p-prodazhi #cena{--p1:-190px 547px}.p-tarify .sec:not([id]):has(.faq){--p1:-170px 215px}.ask,.p-prodazhi .ask{--p1:36% 450px}}
