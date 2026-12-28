@@ -627,3 +627,18 @@ header .mg a{padding:10px 12px;border-radius:var(--r1);transition:background .15
 /* разделы, которые меняют высоту: чертежи отсчитываем от верха, иначе они прыгают при раскрытии */
 .two:has(.faq){align-items:start}
 @media(min-width:1001px){.why13{--p2:-250px 432px}#money{--p1:calc(50% + 250px) 8px}#doverie{--p1:-250px 355px}.p-prodazhi #cena{--p1:-190px 547px}.p-tarify .sec:not([id]):has(.faq){--p1:-170px 215px}.ask,.p-prodazhi .ask{--p1:36% 450px}}
+/* один и тот же чертёж не идёт в двух разделах подряд */
+.z .z-inv{--b1:url(ch_raz_dg.svg)}.z .z-kpsec{--b1:url(ch_raz_sg.svg)}
+.p-tarify #cena{--b1:none}
+#doverie{--b1:url(ch_raz_l.svg)}.p-tarify .sec:not([id]):has(.faq){--b1:url(ch_raz_l.svg)}
+.p-prodazhi .ask{--b2:url(ch_sech_s.svg)}
+@media(min-width:1001px){.z .z-inv{--p1:calc(100% + 60px) 40%;--s1:520px}.z .z-kpsec{--p1:calc(100% + 90px) 40%;--s1:500px}
+.p-tarify .top{--b1:url(ch_val_l.svg);--p1:calc(100% + 40px) calc(100% + 20px);--s1:640px}
+.p-tarify #zapusk{--b1:url(ch_zub_l.svg);--p1:calc(100% + 60px) -190px;--s1:520px}
+#doverie{--p1:-190px 330px;--s1:400px}.p-tarify .sec:not([id]):has(.faq){--p1:-60px 210px;--s1:380px}
+.p-o-nas .sec:nth-of-type(5){--b1:url(ch_raz_l.svg);--p1:-50px calc(100% + 200px);--s1:360px}
+.p-prodazhi .ask{--p2:calc(100% + 70px) 30px;--s2:260px}}
+.p-tarify #zapusk{background-image:var(--b1,none)!important;background-position:var(--p1,0 0)!important;background-size:var(--s1,auto)!important;background-repeat:no-repeat!important}
+.why13{--b2:none}
+@media(min-width:1001px){.p-o-nas .sec:nth-of-type(3){--p1:-190px 385px}.p-o-nas .sec:nth-of-type(4){--p1:calc(100% + 80px) -140px}.p-o-nas .sec:nth-of-type(5){--p1:-50px 420px}.z .z-kpsec{--p1:calc(100% + 330px) 40%}}
+@media(max-width:1000px){.p-tarify #zapusk{--b1:url(ch_zub_l.svg);--p1:calc(100% + 230px) -80px;--s1:360px}.p-o-nas .sec:nth-of-type(odd){--b1:none}}
